@@ -1,0 +1,47 @@
+# 정적 파일을 빌드 없이 그대로 GitHub Pages에 올린다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+# 업로드(build)와 배포(deploy)를 다른 작업으로 나눈다.
+# 한 작업 안에서 업로드 직후 배포하면 업로드한 묶음을 아직 못 찾아 실패하는 일이 있다.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # 배포에 필요한 파일만 올린다.
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          cp index.html 404.html _site/
+          cp -R assets _site/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: './_site'
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

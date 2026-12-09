@@ -1,0 +1,46 @@
+/* 릴스 양식 (s7 · s8 · s10 · s18): 검정 바탕 · 왼쪽 큰 세로 영상 · 오른쪽 제목·숫자·이야기 블록·회차 썸네일 */
+.t-reels { --slide-bg: var(--dark); }
+
+.rl-reel { position: absolute; left: 72px; top: 60px; width: 338px; height: 600px; border-radius: 14px; overflow: hidden; background: #1a1a1a; }
+.rl-reel > img { width: 100%; height: 100%; object-fit: cover; }
+.rl-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 55%, rgba(0,0,0,.82)); pointer-events: none; }
+.rl-cap { position: absolute; left: 16px; right: 16px; bottom: 18px; z-index: 2; color: #fff; }
+.rl-cap .who { display: flex; align-items: center; gap: 8px; font: 700 14px/1 var(--sans); }
+.rl-cap .who img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; }
+.rl-cap p { margin-top: 10px; font: 500 13.5px/1.45 var(--sans); color: rgba(255,255,255,.9); }
+.rl-cap .row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rl-cap .views { font: 700 16px/1 var(--num); }
+/* 세로 영상이 없는 장(s18): 가로 장면 두 장을 쌓는다 */
+.rl-reel.is-stack { background: none; display: grid; grid-template-rows: 1fr 1fr; gap: 10px; border-radius: 0; overflow: visible; }
+.rl-reel.is-stack::after { display: none; }
+.rl-reel.is-stack figure { position: relative; border-radius: 12px; overflow: hidden; }
+.rl-reel.is-stack figure img { width: 100%; height: 100%; object-fit: cover; }
+.rl-reel.is-stack figcaption { position: absolute; left: 10px; bottom: 10px; font: 600 12.5px/1 var(--sans); color: #fff; background: rgba(0,0,0,.6); padding: 6px 9px; border-radius: 6px; }
+
+.rl-r { position: absolute; left: 462px; top: 60px; width: 746px; }
+.rl-r h2 { margin-top: 12px; font: 800 34px/1.28 var(--sans); letter-spacing: -.04em; color: #fff; }
+.rl-r h2 em { font-style: normal; color: var(--accent); }
+.rl-kpi { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--dark-line); }
+.rl-kpi div { padding: 16px 16px 0 0; }
+.rl-kpi .num { font-size: 44px; color: #fff; }
+.rl-kpi span { display: block; margin-top: 9px; font: 500 13px/1.4 var(--sans); color: var(--dark-sub); }
+
+.rl-body { margin-top: 22px; display: grid; grid-template-columns: 1fr 352px; gap: 26px; }
+.t-reels .story dd { font-size: 13.5px; }
+.steps { display: grid; gap: 5px; margin-top: 2px; counter-reset: st; }
+.steps li { display: flex; gap: 8px; align-items: baseline; counter-increment: st; }
+.steps li::before { content: counter(st); flex: none; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font: 700 10.5px/1 var(--num); color: var(--dark); background: #fff; transform: translateY(2px); }
+
+.rl-eps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+.rl-eps figure { min-width: 0; }
+.rl-eps .thumb { height: 196px; border-radius: 10px; }
+.rl-eps figcaption { margin-top: 9px; }
+.rl-eps figcaption b { display: block; font: 700 17px/1 var(--num); color: #fff; }
+.rl-eps figcaption span { display: block; margin-top: 5px; font: 500 12px/1.35 var(--sans); color: var(--dark-sub); }
+.rl-eps .lnk { margin-top: 8px; min-height: 26px; padding: 0 9px; font-size: 11.5px; color: #fff; }
+.rl-eps.is-two { grid-template-columns: 1fr; }
+.rl-note { display: grid; gap: 10px; }
+.rl-note li { padding: 11px 12px; border-radius: 10px; background: #1A1A1A; font: 500 12.5px/1.5 var(--sans); color: #CFCFCF; }
+.rl-note li b { display: block; font: 700 13px/1.4 var(--sans); color: #fff; }
+.rl-ab { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: start; }
+.rl-ab .thumb { height: 220px; border-radius: 10px; }

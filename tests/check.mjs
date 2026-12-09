@@ -1,0 +1,134 @@
+// 포트폴리오 덱 정적 검사. 의존성 없음.  실행: node tests/check.mjs
+// 실패 항목을 모두 출력하고, 하나라도 있으면 종료 코드 1.
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, resolve, relative, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const fails = [];
+const fail = (msg) => fails.push(msg);
+
+const SLIDE_COUNT = 23;
+const GROUPS = ['intro', 'dalock', 'cassia', 'makefriends', 'idea', 'outro', 'appendix'];
+// 장 번호 → 구역 (스펙 5.1)
+const GROUP_OF = (n) => (n <= 4 ? 'intro' : n <= 15 ? 'dalock' : n <= 17 ? 'cassia' : n === 18 ? 'makefriends' : n === 19 ? 'idea' : n === 20 ? 'outro' : 'appendix');
+const PROJECT_SLIDES = [5, 7, 8, 9, 10, 12, 14, 15, 16, 18];
+const STORY_ORDER = ['배경', '실행', '성과', '기여도'];
+// 스펙 5.3 — PDF에서 추출한 링크 (중복 제거 15개)
+const REQUIRED_URLS = [
+  'https://youtube.com/shorts/OgupDBKQG1c',
+  'https://youtube.com/shorts/UuTexP6C9JM',
+  'https://youtube.com/shorts/7Mf3Ljl_yHM',
+  'https://www.instagram.com/reel/DfETzjsMkGA/',
+  'https://youtube.com/shorts/hinFIye_Org',
+  'https://youtube.com/shorts/vlscN5YoKeU',
+  'https://youtube.com/shorts/UBpzHjGjBeQ',
+  'https://youtube.com/shorts/4MW-86zUALs',
+  'https://dalock.kr/members',
+  'https://youtu.be/VCBAccF9GJQ',
+  'https://www.lavarwave.co.kr/blog?category=job',
+  'https://www.lavarwave.co.kr/blog/news/insight/%EC%88%AB%EC%9E%90%EB%A1%9C-%EB%B3%B4%EB%8A%94-%EB%9D%BC%EB%B0%94%EC%9B%A8%EC%9D%B4%EB%B8%8C-106',
+  'https://youtu.be/qTaRN-iciIY',
+  'https://youtu.be/OE3DK1-NbYo',
+  'https://youtu.be/eAttuJ-jT00',
+];
+const ALLOWED_FONTS = new Set(['pretendard variable', 'pretendard', 'inter tight', 'apple sd gothic neo', '-apple-system', 'blinkmacsystemfont', 'system-ui', 'sans-serif', 'serif', 'monospace', 'inherit']);
+const PHONE = /01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/;
+const SKIP_DIRS = new Set(['.git', 'mockups', 'docs', '.superpowers', 'node_modules', '.out']);
+const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.md', '.yml', '.yaml', '.json', '.txt', '.sh']);
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (SKIP_DIRS.has(name)) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+const indexPath = join(ROOT, 'index.html');
+if (!existsSync(indexPath)) {
+  fail('index.html 없음');
+} else {
+  const html = readFileSync(indexPath, 'utf8');
+
+  // ── 장 구조 ──
+  const opens = [...html.matchAll(/<section\b([^>]*)>/g)].filter((m) => /class="[^"]*\bslide\b/.test(m[1]));
+  if (opens.length !== SLIDE_COUNT) fail(`장 수 ${opens.length} (기대 ${SLIDE_COUNT})`);
+  const attr = (s, name) => (s.match(new RegExp(`\\b${name}="([^"]*)"`)) || [])[1];
+  const bodies = opens.map((m, i) => html.slice(m.index, i + 1 < opens.length ? opens[i + 1].index : html.length));
+  const projects = [];
+  opens.forEach((m, i) => {
+    const n = i + 1;
+    const a = m[1];
+    if (attr(a, 'id') !== `s${n}`) fail(`${n}번째 장 id="${attr(a, 'id')}" (기대 s${n})`);
+    if (!attr(a, 'data-title')) fail(`s${n}: data-title 없음`);
+    const g = attr(a, 'data-group');
+    if (!GROUPS.includes(g)) fail(`s${n}: data-group="${g}" 허용 목록 밖`);
+    else if (g !== GROUP_OF(n)) fail(`s${n}: data-group="${g}" (기대 ${GROUP_OF(n)})`);
+    if (/\bis-project\b/.test(attr(a, 'class'))) projects.push(n);
+  });
+  if (opens.length) {
+    const exp = PROJECT_SLIDES.join(',');
+    if (projects.join(',') !== exp) fail(`is-project 장 [${projects}] (기대 [${exp}])`);
+    for (const n of PROJECT_SLIDES) {
+      const body = bodies[n - 1];
+      if (!body) continue;
+      const dl = body.match(/<dl\b[^>]*class="[^"]*\bstory\b[^"]*"[^>]*>([\s\S]*?)<\/dl>/);
+      if (!dl) { fail(`s${n}: 이야기 블록(dl.story) 없음`); continue; }
+      const dts = [...dl[1].matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>/g)].map((d) => d[1].replace(/<[^>]+>/g, '').trim());
+      if (dts.join('|') !== STORY_ORDER.join('|')) fail(`s${n}: 이야기 블록 순서 [${dts}] (기대 [${STORY_ORDER}])`);
+    }
+  }
+
+  // ── 링크 ──
+  const hrefs = new Set([...html.matchAll(/\bhref="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')));
+  for (const u of REQUIRED_URLS) if (!hrefs.has(u)) fail(`링크 없음: ${u}`);
+  for (const m of html.matchAll(/<a\b([^>]*)>/g)) {
+    const href = attr(m[1], 'href') || '';
+    if (!/^https?:/.test(href)) continue;
+    if (attr(m[1], 'target') !== '_blank') fail(`새 탭 아님: ${href}`);
+    if (!/\bnoopener\b/.test(attr(m[1], 'rel') || '')) fail(`rel noopener 없음: ${href}`);
+  }
+
+  // ── 이미지 경로 ──
+  for (const m of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+    if (/^(https?:|data:)/.test(m[1])) continue;
+    if (!existsSync(join(ROOT, m[1]))) fail(`이미지 없음: ${m[1]}`);
+  }
+  const og = (html.match(/property="og:image"\s+content="([^"]+)"/) || [])[1];
+  if (!og) fail('og:image 없음');
+  else if (og.startsWith('https://k0n9uri.github.io/') && !existsSync(join(ROOT, og.replace('https://k0n9uri.github.io/', '')))) fail(`og:image 파일 없음: ${og}`);
+}
+
+// ── CSS: url(), font-family ──
+const files = existsSync(ROOT) ? walk(ROOT) : [];
+for (const f of files.filter((p) => ['.css', '.html'].includes(extname(p)))) {
+  const src = readFileSync(f, 'utf8');
+  const rel = relative(ROOT, f);
+  for (const m of src.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
+    const u = m[1];
+    if (/^(https?:|data:|#)/.test(u)) continue;
+    if (!existsSync(resolve(dirname(f), u))) fail(`${rel}: url() 파일 없음 ${u}`);
+  }
+  for (const m of src.matchAll(/font(?:-family)?\s*:\s*([^;}"]*(?:"[^"]*"[^;}"]*)*)[;}]/g)) {
+    for (const q of m[1].matchAll(/["']([^"']+)["']/g)) {
+      if (!ALLOWED_FONTS.has(q[1].toLowerCase())) fail(`${rel}: 허용하지 않은 글꼴 "${q[1]}"`);
+    }
+  }
+}
+
+// ── 전화번호 ──
+for (const f of files.filter((p) => TEXT_EXT.has(extname(p)))) {
+  if (f === fileURLToPath(import.meta.url)) continue;
+  const src = readFileSync(f, 'utf8');
+  if (PHONE.test(src)) fail(`전화번호 패턴 발견: ${relative(ROOT, f)}`);
+}
+
+if (fails.length) {
+  console.log(`check: FAIL ${fails.length}건`);
+  for (const f of fails) console.log('  - ' + f);
+  process.exit(1);
+}
+console.log('check: PASS (장 구조 · 이야기 블록 · 링크 · 이미지 · 글꼴 · 전화번호)');
