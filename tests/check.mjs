@@ -82,6 +82,9 @@ if (!existsSync(indexPath)) {
     }
   }
 
+  // ── 방문자에게 보이는 내부 메모 금지 ──
+  for (const memo of ['이미지 없음', 'TODO', 'TBD']) if (html.includes(memo)) fail(`내부 메모가 화면에 보임: "${memo}"`);
+
   // ── 링크 ──
   const hrefs = new Set([...html.matchAll(/\bhref="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')));
   for (const u of REQUIRED_URLS) if (!hrefs.has(u)) fail(`링크 없음: ${u}`);
@@ -131,4 +134,4 @@ if (fails.length) {
   for (const f of fails) console.log('  - ' + f);
   process.exit(1);
 }
-console.log('check: PASS (장 구조 · 이야기 블록 · 링크 · 이미지 · 글꼴 · 전화번호)');
+console.log('check: PASS (장 구조 · 이야기 블록 · 내부 메모 · 링크 · 이미지 · 글꼴 · 전화번호)');

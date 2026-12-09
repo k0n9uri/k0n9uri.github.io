@@ -41,7 +41,7 @@ ul, ol { padding: 0; list-style: none; }
 .is-dark { --slide-bg: var(--dark); color: #F5F5F5; }
 
 /* ---------- 데스크톱: 무대를 창에 맞춤 ---------- */
-@media screen and (min-width: 761px), print {
+@media print, screen and (min-width: 900px) and (min-height: 504px) and (orientation: landscape), screen and (min-width: 1101px) and (min-height: 504px) {
   html { scroll-snap-type: y mandatory; }
   .slide {
     height: 100vh;
@@ -63,8 +63,8 @@ ul, ol { padding: 0; list-style: none; }
   }
 }
 
-/* ---------- 폰: 무대를 풀고 세로로 ---------- */
-@media screen and (max-width: 760px) {
+/* ---------- 폰·작은 화면: 무대를 풀고 세로로 (무대 배율이 0.7 아래로 내려가는 화면) ---------- */
+@media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) {
   .slide { padding: 56px 20px 48px; border-bottom: 1px solid rgba(0, 0, 0, .06); }
   .is-dark.slide { border-bottom-color: rgba(255, 255, 255, .08); }
   .stage { width: auto; height: auto; }
@@ -115,7 +115,7 @@ body.on-dark .dots { color: #fff; }
 }
 .dots a:hover span, .dots a:focus-visible span { opacity: 1; }
 .progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 50; transition: width .3s; }
-@media screen and (max-width: 760px) { .dots { display: none; } }
+@media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) { .dots { display: none; } }
 
 /* ---------- 등장 효과 (JS가 켜져 있을 때만) ---------- */
 .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
@@ -167,7 +167,7 @@ body.on-dark .dots { color: #fff; }
 }
 .lnk:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .is-dark .lnk:hover { background: #fff; color: var(--ink); border-color: #fff; }
-@media screen and (max-width: 760px) { .lnk { min-height: 40px; padding: 0 14px; font-size: 14px; } }
+@media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) { .lnk { min-height: 40px; padding: 0 14px; font-size: 14px; } }
 
 /* 이미지 틀 */
 .thumb { position: relative; overflow: hidden; background: #ddd; }
@@ -176,7 +176,7 @@ body.on-dark .dots { color: #fff; }
 /* 장 바닥 표기 */
 .folio { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); color: var(--sub); }
 .is-dark .folio { color: var(--dark-sub); }
-@media screen and (max-width: 760px) { .folio { position: static; margin-top: 28px; } }
+@media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) { .folio { position: static; margin-top: 28px; } }
 
 /* ---------- 인쇄: 한 장 = 한 쪽 ---------- */
 @media print {

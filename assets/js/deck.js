@@ -8,8 +8,8 @@
   const total = slides.length;
   const pad = (n) => String(n).padStart(2, '0');
 
-  // ── 무대 배율: 폭 761px 이상에서 1280×720을 창에 맞춘다 ──
-  const phone = matchMedia('(max-width: 760px)');
+  // ── 무대 배율: 1280×720을 창에 맞춘다. 배율이 0.7 아래로 내려갈 화면은 CSS와 같은 조건으로 세로 쌓기 ──
+  const phone = matchMedia('screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px)');
   function fit() {
     if (phone.matches) { root.style.removeProperty('--scale'); return; }
     const s = Math.min(innerWidth / 1280, innerHeight / 720);

@@ -1,6 +1,6 @@
-/* 폰(폭 760px 이하): 무대 안의 절대 배치를 풀고 장마다 세로로 쌓는다.
+/* 폰·작은 화면(폭 900px 미만, 높이 504px 미만, 폭 1100px 이하 세로 화면): 무대 안의 절대 배치를 풀고 장마다 세로로 쌓는다.
    순서는 마크업 순서 그대로: 구역 라벨·제목 → 큰 숫자 → 자료 → 이야기 블록 → 썸네일·링크 */
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) {
   /* 공통 */
   .stage > *:not(.st-bg):not(.st-shade) {
     position: relative !important;
@@ -55,7 +55,8 @@
   .hw-col .pic img { height: 120px; }
   .hw-col .ex { margin-top: 14px; }
 
-  /* s5 스토리 */
+  /* s5 스토리: 흐린 배경이 옆으로 삐져나가 가로 스크롤이 생기지 않게 */
+  .t-story .stage { overflow: hidden; }
   .st-frame { width: min(318px, 100%) !important; height: 540px; margin-left: auto; margin-right: auto; }
   .st-r .num { font-size: 40px; }
 
@@ -69,6 +70,7 @@
   .rl-kpi span { margin-top: 0; }
   .rl-body { grid-template-columns: 1fr; }
   .rl-eps .thumb { height: 170px; }
+  .rl-eps .lnk { min-height: 40px; padding: 0 12px; font-size: 13px; }
 
   /* 화면·이미지 */
   .sc-kpi .num { font-size: 46px; }
@@ -90,7 +92,7 @@
   .gl-row.n5 { grid-template-columns: 1fr 1fr; }
   .gl-row.n3 .thumb { height: auto; aspect-ratio: 16 / 9; }
   .gl-row.n5 .thumb { height: auto; aspect-ratio: 1 / 1; }
-  .gl-row.n5.tall .thumb { aspect-ratio: 4 / 5; }
+  .gl-row.n5.tall .thumb { height: auto; aspect-ratio: 4 / 5; }
   .gl-ft { display: block; }
   .gl-ft > * + * { margin-top: 12px; }
 
@@ -102,7 +104,7 @@
 
   /* 부록 */
   .ap-hd { display: block; }
-  .ap-hd p { text-align: left; margin-top: 10px; max-width: none; }
+  .ap-hd > p { text-align: left; margin-top: 10px; max-width: none; }
   .ap-plan, .ap-sec { display: block; height: auto; }
   .ap-plan > * + *, .ap-sec > * + * { margin-top: 24px; }
   .ap-shot { height: 320px; }

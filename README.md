@@ -16,7 +16,7 @@ assets/css/reels.css    릴스 양식 (AI 드라마 · 파인땡Q · Meta A/B ·
 assets/css/screen.css   화면·이미지 양식 (P-Max · 멤버스 · 인플루언서 · SEO · 카시아 랜딩)
 assets/css/gallery.css  갤러리 양식 (집행 매체 · Meta 소재 · 프로모션 · 카시아 콘텐츠 · KOVO)
 assets/css/closing.css  마무리 · 부록
-assets/css/mobile.css   폰(폭 760px 이하) 세로 쌓기
+assets/css/mobile.css   폰·작은 화면 세로 쌓기
 assets/js/deck.js       무대 배율, 구역별 점 목차, 진행 막대, 키보드 이동, 주소(#sN)
 assets/img/             이미지 (PDF에서 잘라낸 것. 원본을 받으면 같은 파일명으로 교체)
 tests/                  검사 스크립트
@@ -32,8 +32,8 @@ python3 -m http.server 8000
 
 ## 화면 크기별 동작
 
-- 폭 761px 이상: 장마다 1280×720 무대를 창에 맞춰 비율 유지 확대·축소, 한 장씩 넘김
-- 폭 760px 이하(폰): 무대를 풀고 세로로 쌓아 일반 스크롤
+- 넓은 화면(폭 900px 이상·높이 504px 이상의 가로 화면, 또는 폭 1101px 이상): 장마다 1280×720 무대를 창에 맞춰 비율 유지 확대·축소(배율 0.7 이상), 한 장씩 넘김
+- 그 밖(폰, 폰 가로, 태블릿 세로, 작은 창): 무대를 풀고 세로로 쌓아 일반 스크롤. 조건은 `deck.css`·`mobile.css`·`deck.js`에 같은 문자열로 들어 있다
 - 인쇄(⌘P / Ctrl+P → PDF로 저장): 한 장 = 한 쪽, 23쪽
 
 ## 조작
@@ -52,7 +52,8 @@ python3 -m http.server 8000
 ## 검사
 
 ```bash
-node tests/check.mjs           # 장 구조 · 이야기 블록 순서 · 링크(새 탭) · 이미지 · 글꼴 · 전화번호
+node tests/check.mjs           # 장 구조 · 이야기 블록 순서 · 내부 메모 · 링크(새 탭) · 이미지 · 글꼴 · 전화번호
+node tests/layout.mjs          # 폰 가로 넘침 · 링크 버튼 40px · 갤러리 겹침 · 쌓기/무대 전환 · 무대 배율 ≥ 0.7
 tests/shots.sh .out/desk 1440x900      # 장마다 데스크톱 캡처
 tests/shots.sh .out/phone 390x844      # 장마다 폰 캡처
 tests/print.sh                          # PDF 출력 후 쪽수 확인 (23쪽)
