@@ -69,6 +69,15 @@ if (!existsSync(indexPath)) {
     else if (g !== GROUP_OF(n)) fail(`s${n}: data-group="${g}" (기대 ${GROUP_OF(n)})`);
     if (/\bis-project\b/.test(attr(a, 'class'))) projects.push(n);
   });
+  // 양식 통일: 대표 프로젝트 / 일반 프로젝트 / 나열형, 검정 배경 금지
+  const TEMPLATE_OF = { 5: 't-rep', 6: 't-rep', 7: 't-rep', 8: 't-proj', 9: 't-proj', 10: 't-proj', 12: 't-proj', 14: 't-proj', 15: 't-proj', 16: 't-proj', 18: 't-proj', 11: 't-gal', 13: 't-gal', 17: 't-gal', 19: 't-gal' };
+  opens.forEach((m, i) => {
+    const n = i + 1, cls = attr(m[1], 'class') || '';
+    if (/\bis-dark\b/.test(cls)) fail(`s${n}: 검정 배경(is-dark) 금지`);
+    if (TEMPLATE_OF[n] && !new RegExp(`\\b${TEMPLATE_OF[n]}\\b`).test(cls)) fail(`s${n}: 양식 ${TEMPLATE_OF[n]} 아님 (class="${cls}")`);
+  });
+  // 부록 본문 속 큰 숫자 금지
+  for (const n of [21, 22, 23]) if (bodies[n - 1] && /class="num\b/.test(bodies[n - 1])) fail(`s${n}: 부록 본문에 큰 숫자(.num)`);
   if (opens.length) {
     const exp = PROJECT_SLIDES.join(',');
     if (projects.join(',') !== exp) fail(`is-project 장 [${projects}] (기대 [${exp}])`);
@@ -84,6 +93,7 @@ if (!existsSync(indexPath)) {
 
   // ── 방문자에게 보이는 내부 메모 금지 ──
   for (const memo of ['이미지 없음', 'TODO', 'TBD']) if (html.includes(memo)) fail(`내부 메모가 화면에 보임: "${memo}"`);
+  for (const x of ['같은 장 묶음', '같은 회사:', '같은 방식:']) if (html.includes(x)) fail(`다른 장으로 엮는 문구: "${x}"`);
 
   // ── 링크 ──
   const hrefs = new Set([...html.matchAll(/\bhref="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')));

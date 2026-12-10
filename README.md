@@ -11,10 +11,7 @@ index.html              23장 전부 (<section class="slide" id="sN" data-title 
 404.html                없는 주소 → 3초 뒤 첫 화면
 assets/css/deck.css     디자인 토큰, 무대(1280×720) 배율, 점 목차·진행 막대, 공통 컴포넌트, 인쇄
 assets/css/intro.css    도입 4장 (표지 · 프로필 · 핵심 성과 · 일하는 방식)
-assets/css/story.css    스토리 양식 (옥외광고)
-assets/css/reels.css    릴스 양식 (AI 드라마 · 파인땡Q · Meta A/B · 메이크페이스)
-assets/css/screen.css   화면·이미지 양식 (P-Max · 멤버스 · 인플루언서 · SEO · 카시아 랜딩)
-assets/css/gallery.css  갤러리 양식 (집행 매체 · Meta 소재 · 프로모션 · 카시아 콘텐츠 · KOVO)
+assets/css/project.css  프로젝트 장 양식: 대표 프로젝트(5–7) · 일반 프로젝트 · 나열형(11·13·17·19). 밝은 바탕, 사진은 원래 비율
 assets/css/closing.css  마무리 · 부록
 assets/css/mobile.css   폰·작은 화면 세로 쌓기
 assets/js/deck.js       무대 배율, 구역별 점 목차, 진행 막대, 키보드 이동, 주소(#sN)

@@ -1,14 +1,14 @@
 /* 폰·작은 화면(폭 900px 미만, 높이 504px 미만, 폭 1100px 이하 세로 화면): 무대 안의 절대 배치를 풀고 장마다 세로로 쌓는다.
-   순서는 마크업 순서 그대로: 구역 라벨·제목 → 큰 숫자 → 자료 → 이야기 블록 → 썸네일·링크 */
+   순서는 마크업 순서 그대로: 머리말 → 성과 카드 → 이야기 블록 → 자료 */
 @media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) {
   /* 공통 */
-  .stage > *:not(.st-bg):not(.st-shade) {
+  .stage > * {
     position: relative !important;
     left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
     width: auto !important;
     max-width: 100%;
   }
-  .stage > * + *:not(.st-shade):not(.folio) { margin-top: 28px; }
+  .stage > * + *:not(.folio) { margin-top: 28px; }
   .stage h2 { font-size: 25px !important; line-height: 1.32 !important; }
   .stage img { max-width: 100%; }
   .story > div { grid-template-columns: 46px 1fr; }
@@ -50,51 +50,37 @@
   .rs-list .v em { font-size: 11px; }
 
   /* s4 일하는 방식 */
-  .hw-cols { display: grid; grid-template-columns: 1fr; gap: 36px; }
-  .hw-col .pic { height: 120px; }
-  .hw-col .pic img { height: 120px; }
-  .hw-col .ex { margin-top: 14px; }
+  .hw-cols { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .hw-col { padding: 24px 22px 22px; }
+  .hw-col .w { font-size: 48px; }
+  .hw-col .ex { margin-top: 18px; }
 
-  /* s5 스토리: 흐린 배경이 옆으로 삐져나가 가로 스크롤이 생기지 않게 */
-  .t-story .stage { overflow: hidden; }
-  .st-frame { width: min(318px, 100%) !important; height: 540px; margin-left: auto; margin-right: auto; }
-  .st-r .num { font-size: 40px; }
+  /* 프로젝트 장 공통 */
+  .pj-hd .pg { position: static; display: block; margin-top: 10px; }
+  .kpi { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .kpi .num { font-size: 34px; }
+  .kpi .txt { font-size: 20px; }
+  .rep-kpi .num { font-size: 34px; }
+  .rep-body { display: block; }
+  .rep-body > * + * { margin-top: 24px; }
+  .story.grid2 { grid-template-columns: 1fr; }
+  .story.grid2 > div { grid-template-columns: 46px 1fr; gap: 12px; padding: 12px 0; border-bottom: 0 !important; }
+  .story.grid2 > div:last-child { border-bottom: 1px solid var(--line) !important; }
+  .rep-quote { font-size: 17px; }
+  .rep-eps { grid-template-columns: 1fr 1fr; }
+  .rep-photos { grid-template-columns: 1fr; gap: 18px; }
+  .rep-media { display: block; }
+  .rep-media > * + * { margin-top: 16px; }
+  .pj-r { display: flex; }
+  .mat { flex-wrap: wrap; }
+  .mat > figure { width: calc(50% - 7px) !important; }
+  .mat > .notes, .mat > .rank { flex-basis: 100% !important; }
+  .mat.grid2 { grid-template-columns: 1fr 1fr; }
+  .mat.grid2 > figure { width: auto !important; }
 
-  /* 릴스 */
-  .rl-reel { height: auto; aspect-ratio: 9 / 16; max-width: 340px !important; margin-left: auto; margin-right: auto; }
-  .rl-reel.is-stack { aspect-ratio: auto; max-width: 100% !important; }
-  .rl-reel.is-stack figure { aspect-ratio: 2 / 1; }
-  .rl-kpi { grid-template-columns: 1fr; }
-  .rl-kpi div { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--dark-line); }
-  .rl-kpi .num { font-size: 32px; flex: none; }
-  .rl-kpi span { margin-top: 0; }
-  .rl-body { grid-template-columns: 1fr; }
-  .rl-eps .thumb { height: 170px; }
-  .rl-eps .lnk { min-height: 40px; padding: 0 12px; font-size: 13px; }
-
-  /* 화면·이미지 */
-  .sc-kpi .num { font-size: 46px; }
-  .sc-kpi .num.sm { font-size: 32px; }
-  .sc-3 .thumb { height: 180px; }
-  .sc-3x .thumb { height: 240px; }
-  .sc-2 { grid-template-columns: 1fr; }
-  .sc-2 .thumb { height: 400px; }
-  .sc-seo { grid-template-columns: 1fr; }
-  .sc-seo .thumb { height: auto; aspect-ratio: 1125 / 997; }
-  .sc-4 .thumb { height: 140px; }
-  .sc-table td.af { font-size: 18px; }
-
-  /* 갤러리 */
-  .gl-hd { display: block; }
-  .gl-hd .big { text-align: left; margin-top: 16px; }
-  .gl-hd .big .num { font-size: 48px; }
+  /* 나열형 */
   .gl-row.n3 { grid-template-columns: 1fr; }
   .gl-row.n5 { grid-template-columns: 1fr 1fr; }
-  .gl-row.n3 .thumb { height: auto; aspect-ratio: 16 / 9; }
-  .gl-row.n5 .thumb { height: auto; aspect-ratio: 1 / 1; }
-  .gl-row.n5.tall .thumb { height: auto; aspect-ratio: 4 / 5; }
-  .gl-ft { display: block; }
-  .gl-ft > * + * { margin-top: 12px; }
 
   /* 마무리 */
   .cl-c h2 { font-size: 28px !important; }
