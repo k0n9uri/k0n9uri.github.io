@@ -1,6 +1,8 @@
 /* 덱 공통: 디자인 토큰, 무대(1280×720) 배율, 점 목차·진행 막대, 공통 컴포넌트, 인쇄
-   장마다 1280×720 .stage 하나. 폭 761px 이상에서는 deck.js가 --scale로 창에 맞춘다.
-   폭 760px 이하에서는 무대를 풀고 각 양식 CSS의 세로 쌓기 규칙을 쓴다. */
+   장마다 1280×720 .stage 하나. 넓은 화면에서는 deck.js가 --scale로 창에 맞추고,
+   폰·작은 화면에서는 무대를 풀고 mobile.css의 세로 쌓기 규칙을 쓴다.
+   배치 원칙: 본문은 머리말과 바닥 표기 사이에서 세로 가운데에 두고(위로 붙이지 않는다),
+   바닥 표기와는 40px 넘게 띄운다. 나란히 놓인 열은 서로 세로 가운데를 맞춘다. */
 
 :root {
   --accent: #E1306C;
@@ -34,6 +36,7 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 p, h1, h2, h3, h4, dl, dd, figure, ul, ol { margin: 0; }
+p, dd, li, figcaption { text-wrap: pretty; }   /* 마지막 줄에 한 단어만 남지 않게 */
 ul, ol { padding: 0; list-style: none; }
 
 .slide { position: relative; background: var(--slide-bg); }
@@ -140,12 +143,14 @@ body.on-dark .dots { color: #fff; }
 .n { font-family: var(--num); font-variant-numeric: tabular-nums; }
 .acc { color: var(--accent); }
 
-/* 이야기 블록: 배경 → 실행 → 성과 → 기여도 */
+/* 이야기 블록: 배경 → 실행 → 성과 → 기여도. 항상 한 열로, 위에서 아래로 읽는다 */
 .story { display: grid; gap: 0; }
-.story > div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.story > div:last-child { border-bottom: 1px solid var(--line); }
-.story dt { font: 700 13px/1.55 var(--sans); color: var(--accent); }
-.story dd { font: 500 14.5px/1.6 var(--sans); color: var(--ink-2); }
+.story > div { display: grid; grid-template-columns: 60px 1fr; gap: 16px; align-items: baseline; padding: 18px 0; }
+.story > div + div { border-top: 1px solid var(--line); }
+.story > div:first-child { padding-top: 0; }
+.story > div:last-child { padding-bottom: 0; }
+.story dt { font: 700 14px/1.7 var(--sans); color: var(--accent); }
+.story dd { font: 500 16px/1.7 var(--sans); color: var(--ink-2); }
 .story dd b { color: var(--ink); font-weight: 700; }
 .is-dark .story > div { border-color: var(--dark-line); }
 .is-dark .story dd { color: #CFCFCF; }
@@ -168,10 +173,6 @@ body.on-dark .dots { color: #fff; }
 .lnk:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .is-dark .lnk:hover { background: #fff; color: var(--ink); border-color: #fff; }
 @media screen and (max-width: 899px), screen and (max-height: 503px), screen and (orientation: portrait) and (max-width: 1100px) { .lnk { min-height: 40px; padding: 0 14px; font-size: 14px; } }
-
-/* 이미지 틀 */
-.thumb { position: relative; overflow: hidden; background: #ddd; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 /* 장 바닥 표기 */
 .folio { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); color: var(--sub); }

@@ -1,82 +1,103 @@
-/* 프로젝트 장 양식 세 가지. 모두 밝은 바탕이고, 사진은 자르지 않고 원래 비율로 넣는다.
-   - 대표 프로젝트 (.t-rep, s5–s7): 배지 머리말 · 화면 폭 성과 카드 · 이야기 블록 2×2 + 오른쪽 자료
-   - 일반 프로젝트 (.t-proj): 머리말 · 왼쪽 이야기 블록 · 오른쪽 성과 카드 + 자료
-   - 나열형 (.t-gal): 머리말 · 설명 한 줄 · 작업물 나열 · 아래 한 줄 */
+/* 프로젝트 장 양식. 모두 밝은 바탕이고, 사진은 자르지 않고 원래 비율로 넣는다.
+   머리말(.pj-hd) 아래 150px부터 바닥 표기 위 640px까지가 본문 틀이고, 본문은 그 틀 안에서 세로 가운데에 온다
+   (위로 붙여 아래만 비우지 않는다. 바닥 표기와는 40px 넘게 띄운다).
+   - 프로젝트 (.t-rep 대표 / .t-proj 일반): 왼쪽 이야기 블록(배경·실행·성과·기여도) + 오른쪽 성과 카드·자료.
+     이야기 블록은 모든 장에서 같은 자리·같은 폭이고, 오른쪽 영역 기준 세로 가운데에 놓는다.
+   - 나열형 (.t-gal, 대표 01의 둘째 장): 설명 한 줄 · 작업물 한 줄 · 아래 한 줄
+   한 줄에 놓는 사진은 폭을 비율(--r = 가로/세로)대로 나눠 높이를 똑같이 맞춘다. */
 .t-rep, .t-proj, .t-gal { --slide-bg: var(--white); }
 
 /* ---------- 머리말 ---------- */
 .pj-hd { position: absolute; left: 72px; right: 72px; top: 52px; }
 .pj-hd h2 { margin-top: 12px; font: 800 30px/1.3 var(--sans); letter-spacing: -.04em; }
-.pj-hd .badge { display: inline-flex; align-items: center; font: 700 12.5px/1 var(--sans); color: #fff; background: var(--accent); padding: 7px 11px; border-radius: 99px; letter-spacing: .02em; }
-.pj-hd .badge + span { margin-left: 10px; font: 600 13.5px/1 var(--sans); color: var(--sub); }
-.pj-hd .pg { position: absolute; right: 0; top: 4px; font: 600 12.5px/1 var(--num); color: var(--sub); }
-.t-rep .pj-hd h2 { margin-top: 16px; font-size: 34px; }
+/* 대표 프로젝트 배지 줄: 줄 높이를 다른 장의 구역 라벨과 같게 잡아 제목이 같은 자리에 오게 한다 */
+.eyebrow.rep { display: flex; align-items: center; gap: 10px; height: 1.3em; letter-spacing: 0; }
+.eyebrow.rep .badge { flex: none; font: 700 12.5px/1 var(--sans); color: #fff; background: var(--accent); padding: 7px 11px; border-radius: 99px; letter-spacing: .02em; }
+.pj-hd .pg { position: absolute; right: 0; top: 2px; font: 600 12.5px/1 var(--num); color: var(--sub); }
+
+/* ---------- 본문 틀: 왼쪽 이야기 블록 · 오른쪽 성과와 자료 ---------- */
+.pj-body { position: absolute; left: 72px; right: 72px; top: 150px; bottom: 80px; display: flex; align-items: center; gap: 48px; }
+.pj-l { flex: 0 0 468px; }
+.pj-r { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- 성과 카드 ---------- */
 .kpi { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
-.kpi li { background: #F5F5F3; border-radius: 12px; padding: 16px 18px 15px; }
-.kpi .num { display: block; font-size: 42px; }
-.kpi .txt { display: block; font: 800 26px/1.15 var(--sans); letter-spacing: -.03em; }
-.kpi span { display: block; margin-top: 9px; font: 600 13px/1.4 var(--sans); color: var(--sub); }
+.kpi li { background: #F5F5F3; border-radius: 12px; padding: 15px 18px 14px; }
+.kpi .num { display: block; font-size: 40px; }
+.kpi .txt { display: block; font: 800 26px/40px var(--sans); letter-spacing: -.03em; }
+.kpi span { display: block; margin-top: 7px; font: 600 13px/1.4 var(--sans); color: var(--sub); }
+.kpi li.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.kpi.k4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+/* 대표 프로젝트 01 (s5): 성과 네 개가 본문의 중심이라 카드와 숫자를 한 단계 키운다 */
+.t-rep .kpi.k4 li { padding: 24px 24px 21px; }
+.t-rep .kpi.k4 .num { font-size: 56px; }
+.t-rep .kpi.k4 span { margin-top: 9px; font-size: 14px; }
+.t-rep .kpi li { padding: 18px 20px 16px; }
+.t-rep .kpi .num { font-size: 46px; }
 
-/* ---------- 이야기 블록 2×2 (대표 프로젝트) ---------- */
-.story.grid2 { grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
-.story.grid2 > div { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
-.story.grid2 > div:last-child { border-bottom: 0; }
-.story.grid2 > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+/* 요약(결론): 성과 카드 바로 아래, 같은 폭으로 오른쪽 영역을 닫는다 */
+.sum { margin-top: 8px; padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font: 600 19px/1.7 var(--sans); letter-spacing: -.02em; color: var(--ink-2); }
+.sum b { color: var(--ink); font-weight: 800; }
 
 /* ---------- 사진·자료 (원래 비율) ---------- */
-.pic img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f4f4f4; }
+.pic img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); background: #f4f4f4; }
 figure { min-width: 0; }
-figcaption { margin-top: 9px; font: 600 13px/1.4 var(--sans); color: var(--ink); }
+figcaption { margin-top: 8px; font: 600 13px/1.4 var(--sans); color: var(--ink); }
 figcaption span { font-weight: 500; color: var(--sub); }
 figcaption .v { display: block; font: 700 18px/1 var(--num); color: var(--ink); margin-bottom: 4px; }
 figcaption .lnk { margin-top: 8px; }
 
-/* ═════════ 대표 프로젝트 ═════════ */
-.rep-kpi { position: absolute; left: 72px; right: 72px; top: 160px; }
-.rep-kpi .num { font-size: 50px; }
-.rep-body { position: absolute; left: 72px; right: 72px; top: 296px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-.rep-quote { margin-top: 14px; padding-left: 22px; border-left: 3px solid var(--accent); font: 600 21px/1.6 var(--sans); letter-spacing: -.02em; color: var(--ink-2); }
-.rep-quote b { color: var(--ink); font-weight: 800; }
-.rep-eps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.rep-photos { position: absolute; left: 72px; right: 72px; top: 168px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.rep-media { position: absolute; left: 72px; right: 72px; bottom: 62px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font: 500 14.5px/1.65 var(--sans); color: var(--ink-2); }
-.rep-media h3 { font: 700 13px/1 var(--sans); color: var(--accent); margin-bottom: 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span { font: 600 13px/1 var(--sans); color: var(--ink-2); background: #F5F5F3; padding: 8px 10px; border-radius: 99px; }
-
-/* ═════════ 일반 프로젝트 ═════════ */
-.pj-l { position: absolute; left: 72px; top: 150px; width: 396px; }
-.pj-r { position: absolute; left: 512px; right: 72px; top: 150px; bottom: 56px; display: flex; flex-direction: column; gap: 18px; }
+/* 자료 줄: 오른쪽 영역 폭을 꽉 채우고, 사진 높이는 모두 같다 */
 .mat { display: flex; gap: 14px; align-items: flex-start; }
-.mat > * { flex: 0 0 auto; }
-.mat.grid2 { display: grid; grid-template-columns: 320px 320px; gap: 14px 16px; justify-content: start; }
-.notes { display: grid; gap: 10px; align-content: start; flex: 1 1 auto !important; }
-.notes li { padding: 12px 14px; border-radius: 10px; background: #F5F5F3; font: 500 13px/1.5 var(--sans); color: var(--ink-2); }
-.notes li b { display: block; font: 700 13.5px/1.4 var(--sans); color: var(--ink); }
-.rank { flex: 1 1 auto !important; border-top: 1.5px solid var(--ink); }
-.rank h3 { padding: 12px 0 8px; font: 700 13px/1 var(--sans); color: var(--sub); }
-.rank li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 600 15px/1.3 var(--sans); }
-.rank li b { font: 700 22px/1 var(--num); }
-.rank p { margin-top: 14px; font: 500 13.5px/1.55 var(--sans); color: var(--ink-2); }
-.tbl { width: 100%; border-collapse: collapse; }
-.tbl th, .tbl td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; font: 500 14px/1.3 var(--sans); }
-.tbl th { font: 700 12.5px/1 var(--sans); color: var(--sub); border-bottom: 1.5px solid var(--ink); }
-.tbl th:first-child, .tbl td:first-child { text-align: left; }
-.tbl td.af { font: 700 20px/1 var(--num); color: var(--ink); }
+.mat > figure { flex: var(--r, 1) 1 0; }
+/* 두 줄 자료 (s16): 줄마다 따로 높이를 맞춘다 */
+.mats { display: flex; flex-direction: column; gap: 12px; }
+.mats .mat { gap: 12px; }   /* 성과 카드 두 장의 경계와 맞춘다 */
+
+/* A/B 비교 (s10): 두 편집본을 같은 높이로 놓고, B의 달라진 점을 화면 속 위치에 맞춰 짚는다 */
+.mat.ab { --h: 290px; }
+.mat.ab > figure { flex: 0 0 calc(var(--r) * var(--h)); }
+.mat.ab figcaption { white-space: nowrap; }
+.mat.ab figcaption span { display: block; }
+.callouts { flex: 1 1 0; position: relative; height: var(--h); }
+.callouts li { position: absolute; left: 0; right: 0; top: var(--y); transform: translateY(-50%); padding-left: 32px; font: 500 13px/1.5 var(--sans); color: var(--ink-2); }
+.callouts li b { display: block; font: 700 14.5px/1.4 var(--sans); color: var(--ink); }
+.callouts li::before { content: ""; position: absolute; top: 50%; left: calc(-14px - var(--in, 20px)); width: calc(36px + var(--in, 20px)); height: 1px; background: var(--accent); }
+.callouts li::after { content: ""; position: absolute; top: 50%; left: calc(-17px - var(--in, 20px)); width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: var(--accent); }
+
+/* 사진 + 순위표 (s15): 표가 사진 높이에 맞춰 늘어난다 */
+.mat.rk { gap: 12px; }
+.mat.rk > figure { flex: 0 0 calc(50% - 6px); }   /* 성과 카드 두 장의 경계와 맞춘다 */
+.rank { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.rank h3 { padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); font: 700 13px/1 var(--sans); color: var(--sub); }
+.rank ul { flex: 1; display: flex; flex-direction: column; }
+.rank li { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); font: 600 15px/1.3 var(--sans); }
+.rank li b { font: 700 20px/1 var(--num); }
+.rank p { margin-top: 12px; font: 500 13px/1.55 var(--sans); color: var(--ink-2); }
+
+/* 가로 사진 두 장을 쌓은 묶음 + 세로 사진 (s18): 묶음과 세로 사진의 위·아래가 맞도록 묶음 폭을 정했다 */
+.mat.mix > .stack { flex: 0 0 236px; display: grid; gap: 14px; }
 
 /* ═════════ 나열형 ═════════ */
-.gl-desc { position: absolute; left: 72px; top: 150px; width: 1040px; font: 500 15px/1.65 var(--sans); color: #52525b; }
+.gl { position: absolute; left: 72px; right: 72px; top: 150px; bottom: 80px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.gl-desc { max-width: 1010px; font: 500 16px/1.7 var(--sans); color: #52525b; }
 .gl-desc b { color: var(--ink); }
-.gl-row { position: absolute; left: 72px; right: 72px; top: 222px; display: grid; gap: 20px; align-items: start; }
-.gl-row.n3 { grid-template-columns: repeat(3, 1fr); gap: 28px; top: 166px; }
-.gl-row.n5 { grid-template-columns: repeat(5, 1fr); }
+.gl-row { display: flex; gap: 20px; align-items: flex-start; }
+.gl-row > figure { flex: var(--r, 1) 1 0; }
+.gl-row.n3 { gap: 28px; }
+.gl-row.photos figcaption { margin-top: 10px; font-size: 14px; }
 .gl-row figcaption b { display: block; font: 700 15px/1.35 var(--sans); letter-spacing: -.02em; }
 .gl-row figcaption b small { margin-right: 6px; font-size: 1em; color: var(--accent); }
-.gl-row figcaption p { margin-top: 6px; font: 500 13.5px/1.55 var(--sans); color: #52525b; }
+.gl-row.n3 figcaption { margin-top: 14px; }
+.gl-row.n3 figcaption b { font-size: 18px; letter-spacing: -.025em; }
+.gl-row figcaption p { margin-top: 6px; font: 500 14.5px/1.6 var(--sans); color: #52525b; }
+.gl-row.n3 figcaption p { min-height: 3.2em; }   /* 설명이 한 줄이어도 두 줄 높이를 잡아 아래 버튼 줄을 맞춘다 */
 .gl-row figcaption p .n { font-weight: 700; color: var(--ink); }
-.gl-row figcaption .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font: 600 12.5px/1 var(--sans); color: var(--sub); }
-.gl-row figcaption .lnks { display: flex; flex-wrap: wrap; gap: 6px; }
-.gl-ft { position: absolute; left: 72px; right: 72px; bottom: 58px; padding-top: 14px; border-top: 1px solid var(--line); font: 500 14px/1.55 var(--sans); color: #52525b; }
+.gl-row figcaption .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-height: 30px; margin-top: 12px; font: 600 13px/1 var(--sans); color: var(--sub); }
+.gl-row figcaption .meta .lnk { margin-top: 0; color: var(--ink); }
+.gl-ft { padding-top: 16px; border-top: 1px solid var(--line); font: 500 14.5px/1.55 var(--sans); color: #52525b; }
 .gl-ft b { color: var(--ink); }
+.gl-ft.media { display: flex; align-items: center; gap: 18px; }
+.gl-ft.media h3 { flex: none; font: 700 14px/1 var(--sans); color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font: 600 13.5px/1 var(--sans); color: var(--ink-2); background: #F5F5F3; padding: 9px 12px; border-radius: 99px; }

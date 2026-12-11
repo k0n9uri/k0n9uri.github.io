@@ -88,7 +88,17 @@ if (!existsSync(indexPath)) {
       if (!dl) { fail(`s${n}: 이야기 블록(dl.story) 없음`); continue; }
       const dts = [...dl[1].matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>/g)].map((d) => d[1].replace(/<[^>]+>/g, '').trim());
       if (dts.join('|') !== STORY_ORDER.join('|')) fail(`s${n}: 이야기 블록 순서 [${dts}] (기대 [${STORY_ORDER}])`);
+      // 이야기 블록은 모든 프로젝트 장에서 같은 자리(.pj-body 안 왼쪽 열 .pj-l)에, 한 열로 둔다
+      if (!/<div class="pj-body">\s*<div class="pj-l[^"]*">\s*<dl class="story">/.test(body)) fail(`s${n}: 이야기 블록이 왼쪽 열(.pj-body > .pj-l > dl.story)에 없음`);
     }
+    if (/class="story [^"]*grid2/.test(html)) fail('이야기 블록을 두 열(grid2)로 나눔');
+    // 6장: 집행 매체는 키워드 줄 하나로만, 줄글 설명은 사진 앞 머리 설명으로
+    const s6 = bodies[5] || '';
+    if (/rep-media/.test(s6)) fail('s6: 집행 매체 키워드 옆에 줄글을 나란히 둠(.rep-media)');
+    const iDesc = s6.indexOf('class="gl-desc"'), iFig = s6.indexOf('<figure');
+    if (iDesc < 0 || iFig < 0 || iDesc > iFig) fail('s6: 줄글 설명(.gl-desc)이 사진 앞에 없음');
+    const ft = s6.match(/<div class="gl-ft[^"]*">([\s\S]*?)<\/div>\s*<\/div>/);
+    if (!ft) fail('s6: 집행 매체 줄(.gl-ft) 없음'); else if (/<p\b/.test(ft[1])) fail('s6: 집행 매체 줄 안에 줄글(<p>)');
   }
 
   // ── 방문자에게 보이는 내부 메모 금지 ──
@@ -144,4 +154,4 @@ if (fails.length) {
   for (const f of fails) console.log('  - ' + f);
   process.exit(1);
 }
-console.log('check: PASS (장 구조 · 이야기 블록 · 내부 메모 · 링크 · 이미지 · 글꼴 · 전화번호)');
+console.log('check: PASS (장 구조 · 이야기 블록 위치 · 내부 메모 · 링크 · 이미지 · 글꼴 · 전화번호)');
